@@ -1,5 +1,6 @@
 package org.jenkinsci.plugins.postbuildscript.service;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 
@@ -50,5 +51,19 @@ public class GroovyScriptExecutorIT {
 
         verify(log).info("hello world");
         verify(printStream).println(executable.getId());
+    }
+
+    @Test
+    public void exposesEnvironmentVariablesToSandboxedScript(JenkinsRule jenkinsRule) throws Exception {
+        given(script.getContent()).willReturn("assert envVars['JOB_NAME'] == 'env-job'");
+        given(script.isSandboxed()).willReturn(true);
+
+        FreeStyleBuild executable = jenkinsRule.createFreeStyleProject("env-job").createExecutable();
+        given(log.getListener()).willReturn(listener);
+        given(listener.getLogger()).willReturn(printStream);
+
+        GroovyScriptExecutor executor = new GroovyScriptExecutor(script, Collections.emptyList(), executable, log);
+
+        assertDoesNotThrow(executor::execute);
     }
 }
