@@ -8,7 +8,7 @@
         <f:repeatable var="genericScriptFiles"
                       items="${instance.genericScriptFiles}"
                       add="${%Add generic script file}">
-            <table width="100%">
+            <div>
 
                 <f:entry field="filePath" title="${%Generic script file path}">
                     <f:textbox value="${genericScriptFiles.filePath}"/>
@@ -34,7 +34,7 @@
                     </div>
                 </f:block>
 
-            </table>
+            </div>
         </f:repeatable>
 
     </f:entry>
@@ -45,7 +45,7 @@
                       items="${instance.groovyScriptFiles}"
                       add="${%Add Groovy script file}">
 
-            <table width="100%">
+            <div>
 
                 <f:entry field="filePath" title="${%Groovy script file path}">
                     <f:textbox value="${groovyScriptFiles.filePath}"/>
@@ -75,7 +75,7 @@
                     </div>
                 </f:block>
 
-            </table>
+            </div>
 
         </f:repeatable>
     </f:entry>
@@ -86,7 +86,7 @@
                       items="${instance.groovyScripts}"
                       add="${%Add Groovy script}">
 
-            <table width="100%">
+            <div>
 
                 <f:entry field="content" title="${%Groovy script}">
                     <f:textarea value="${groovyScripts.content}" />
@@ -116,7 +116,7 @@
                     </div>
                 </f:block>
 
-            </table>
+            </div>
 
         </f:repeatable>
 
@@ -128,7 +128,7 @@
                       items="${instance.buildSteps}"
                       add="${%Add post build step}">
 
-            <table width="100%">
+            <div>
 
                 <f:block>
                     <f:hetero-list
@@ -162,7 +162,7 @@
                     </div>
                 </f:block>
 
-            </table>
+            </div>
 
         </f:repeatable>
 
