@@ -51,6 +51,40 @@ For bug fixes and enhancements to existing features, first make sure an issue is
 After that please create a pull request on GitHub with your change and link to the JIRA issue in the PR, and link to
 the PR from the JIRA issue.
 
+## Job DSL
+
+The plugin supports the [dynamic DSL](https://github.com/jenkinsci/job-dsl-plugin/wiki/Dynamic-DSL) of the Job DSL
+plugin. Use `postBuildScript` or, for matrix jobs, `matrixPostBuildScript`. Both have to be placed inside the
+`publishers` block, otherwise the Job DSL fails with `No signature of method`.
+
+```groovy
+matrixJob('example') {
+    publishers {
+        matrixPostBuildScript {
+            genericScriptFiles {
+                scriptFile {
+                    results(['SUCCESS'])
+                    filePath('path/to/script')
+                    executeOn('MATRIX') // MATRIX, AXES or BOTH
+                }
+            }
+            buildSteps {
+                postBuildStep {
+                    results(['SUCCESS'])
+                    buildSteps {
+                        shell {
+                            command('/path/to/script')
+                        }
+                    }
+                    stopOnFailure(false)
+                }
+            }
+            markBuildUnstable(false)
+        }
+    }
+}
+```
+
 ## Release Notes
 
 ### Version 3.4.1
