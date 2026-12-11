@@ -40,6 +40,7 @@ public class GroovyScriptExecutor {
                 binding.setVariable("workspace", new File(workspace.getRemote())); // NON-NLS
             }
             binding.setVariable("build", build); // NON-NLS
+            binding.setVariable("envVars", build.getEnvironment(log.getListener())); // NON-NLS
         }
 
         binding.setVariable("log", log); // NON-NLS
